@@ -153,8 +153,8 @@ related_blog_posts:
 giscus:
   repo: pasin-buakhaw/pasin-buakhaw.github.io
   repo_id: R_kgDOWVm9rA # leave empty or specify your repo_id (see https://giscus.app/)
-  category: Hobby likes # name of the category under which discussions will be created
-  category_id: # TODO(Pasin): fill in from giscus.app after creating the 'Hobby likes' category. Leave empty or specify your category_id (see https://giscus.app/)
+  category: Announcements # announcement-type: only you + giscus can open threads
+  category_id: DIC_kwDOWVm9rM4DNn94
   mapping: pathname # identify discussions by post title
   strict: 1 # use strict identification mode
   reactions_enabled: 1 # enable (1) or disable (0) emoji reactions

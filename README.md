@@ -17,7 +17,7 @@ The build spec is `SITE_SPEC.md`.
 | KaiToM scene video (optional) | `assets/video/KaiToM_krengjai_scenes.mp4`, then uncomment the `<video>` in `_projects/1_kaitom.md` |
 | Check the UbiComp project page spelling "darthmouth" | `_bibliography/papers.bib` (the URL does resolve today) |
 | CV PDF | `assets/pdf/Pasin_Buakhaw_CV.pdf` — the CV page shows the embed + download button as soon as the file exists |
-| giscus category id | see "Like button" below |
+| giscus app install | see "Like button" below |
 | Real Hobby posts and photos | replace the four `_posts/*placeholder*` posts and `assets/img/blog/placeholder-*` |
 
 ## Editing the site in the browser (/admin)
@@ -60,12 +60,8 @@ Follow al-folio's current install docs. Short version: `bundle install && bundle
 Hobby posts end with a giscus box: a reactions bar (👍 ❤️ 🎉 …) plus comments, stored in this repo's GitHub Discussions.
 It only appears on Hobby posts. **Friends without a GitHub account can read posts but cannot like or comment.**
 
-Setup (one time):
-1. Repo is public ✔. Discussions: Settings → General → Features → Discussions.
-2. Install the giscus app on this repo: https://github.com/apps/giscus
-3. In Discussions, create a category **Hobby likes** with type **Announcement**.
-4. On https://giscus.app enter the repo, pick that category, copy `data-category-id` into `giscus.category_id` in `_config.yml`
-   (`repo_id` is already filled). Until then the post shows a TODO note instead of the like box.
+Setup: Discussions is on and `_config.yml` uses the built-in **Announcements** category ✔.
+Remaining one-time step: install the giscus app on this repo (https://github.com/apps/giscus).
 
 ## Local changes to al-folio (for future upgrades)
 
