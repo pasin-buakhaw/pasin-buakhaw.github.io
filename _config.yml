@@ -211,7 +211,7 @@ kramdown:
       start_line: 1
 
 # Includes & excludes
-include: ["_pages"]
+include: ["_pages", ".nojekyll"]
 exclude:
   - SITE_SPEC.md
   - requirements.txt
