@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://pasin-buakhaw.github.io/sitemap.xml
