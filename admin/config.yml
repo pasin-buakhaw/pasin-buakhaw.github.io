@@ -55,6 +55,7 @@ collections:
         required: false
         field: { name: image, label: Photo, widget: image }
       - { name: gallery_caption, label: Gallery caption, required: false }
+      - { name: youtube, label: "YouTube videos (paste the link, e.g. https://youtu.be/...; shows under the text)", widget: list, required: false }
       - { name: images, widget: hidden, default: { lightbox2: true } }
       - { name: body, label: Text, widget: markdown }
 

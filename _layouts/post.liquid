@@ -22,6 +22,11 @@ layout: default
 
   <article class="post-content">
     <div id="markdown-content">{{ content }}</div>
+    {% for link in page.youtube %}
+      {%- comment -%} ponytail: id = text after "v=" or the last "/" (watch, youtu.be, shorts, embed links) {%- endcomment -%}
+      {% assign yt = link | split: 'v=' | last | split: '&' | first | split: '/' | last | split: '?' | first | strip %}
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="YouTube video {{ forloop.index }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    {% endfor %}
     {% if page.gallery and page.gallery.size > 0 %}
       {%- comment -%} gallery added from the /admin editor (full paths); same markup as _includes/gallery.liquid {%- endcomment -%}
       {% assign alt_text = page.gallery_caption | default: page.title %}

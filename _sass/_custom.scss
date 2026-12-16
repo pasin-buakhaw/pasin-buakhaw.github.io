@@ -233,3 +233,7 @@ html[data-theme="dark"] .filter-bar .sticker.is-active { outline-color: var(--pb
 
 /* no thumbnails are used: let the entry take the space the preview column would have */
 @media (min-width: 576px) { .publications .row > .col-sm-8 { flex: 0 0 83.333%; max-width: 83.333%; } }
+
+/* YouTube embeds on Hobby posts */
+.hobby-post .video { margin: 1.5rem 0; }
+.hobby-post .video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; }
