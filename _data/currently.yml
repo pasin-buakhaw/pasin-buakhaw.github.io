@@ -1,14 +1,13 @@
-# "Currently" box on the About page. Edit the text; the layout reads it as-is.
 items:
   - icon: 🔬
     label: Researching
-    text: TODO(Pasin) (one line, e.g. "symbolic reasoning for cultural norms")
+    text: symbolic reasoning for cultural norms
   - icon: 📖
     label: Reading
-    text: TODO(Pasin)
+    text: THE MALAY ARCHIPELAGO(Wallace, 1869) , The Origin of Species(Darwin, 1859)
   - icon: 🎮
     label: Playing
-    text: TODO(Pasin)
+    text: Ghost of Yotei, Onimusha way of the sword, Cyberpunk 2077
   - icon: 🥾
     label: Last trail
-    text: TODO(Pasin)
+    text: Chaloem Rattanakosin National Park
