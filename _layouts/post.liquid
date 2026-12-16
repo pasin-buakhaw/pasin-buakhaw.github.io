@@ -22,6 +22,20 @@ layout: default
 
   <article class="post-content">
     <div id="markdown-content">{{ content }}</div>
+    {% if page.gallery and page.gallery.size > 0 %}
+      {%- comment -%} gallery added from the /admin editor (full paths); same markup as _includes/gallery.liquid {%- endcomment -%}
+      {% assign alt_text = page.gallery_caption | default: page.title %}
+      <figure class="gallery">
+        <div class="gallery-grid">
+          {% for img in page.gallery %}
+            <a href="{{ img | relative_url }}" data-lightbox="g-front-matter" data-title="{{ alt_text | escape }}">
+              <img src="{{ img | relative_url }}" alt="{{ alt_text | escape }} ({{ forloop.index }}/{{ page.gallery.size }})" loading="lazy">
+            </a>
+          {% endfor %}
+        </div>
+        {% if page.gallery_caption %}<figcaption>{{ page.gallery_caption }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
   </article>
 
   <section class="likes">

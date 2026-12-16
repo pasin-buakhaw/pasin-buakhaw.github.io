@@ -36,7 +36,7 @@ layout: default
   <aside class="currently-box" aria-labelledby="currently-h">
     <h2 id="currently-h">Currently</h2>
     <ul>
-      {% for c in site.data.currently %}
+      {% for c in site.data.currently.items %}
         <li><span aria-hidden="true">{{ c.icon }}</span> <strong>{{ c.label }}:</strong> {{ c.text }}</li>
       {% endfor %}
     </ul>

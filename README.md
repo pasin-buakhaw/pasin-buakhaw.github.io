@@ -20,6 +20,20 @@ The build spec is `SITE_SPEC.md`.
 | giscus category id | see "Like button" below |
 | Real Hobby posts and photos | replace the four `_posts/*placeholder*` posts and `assets/img/blog/placeholder-*` |
 
+## Editing the site in the browser (/admin)
+
+Go to https://pasin-buakhaw.github.io/admin/ (Sveltia CMS). You can create, edit and delete Hobby posts, projects
+and news, and edit the About page, "Currently" box, social links and the BibTeX. Every save is a commit to `main`;
+the site redeploys in about 2 minutes.
+
+Sign in with **"Sign In Using Access Token"**. Make a fine-grained token at
+https://github.com/settings/personal-access-tokens/new → Repository access: only `pasin-buakhaw.github.io` →
+Permissions: **Contents: Read and write**. The token stays in that browser only; nobody without write access to
+this repo can save, even if they open /admin.
+
+Photos uploaded there are converted to WebP (max 1600 px) with EXIF/GPS removed in the browser. Add them to a post
+with the **Photo gallery** field. Settings in `_config.yml` (giscus id, colours, etc.) are edited on GitHub or locally.
+
 ## Local preview
 
 Follow al-folio's current install docs. Short version: `bundle install && bundle exec jekyll serve` → http://localhost:4000

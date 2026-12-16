@@ -7,6 +7,10 @@ categories: photography
 tags: []
 cover: /assets/img/blog/placeholder-photography/cover.webp
 
+gallery:
+  - /assets/img/blog/placeholder-photography/01.webp
+  - /assets/img/blog/placeholder-photography/02.webp
+gallery_caption: Gallery added from the editor (placeholder)
 images:
   lightbox2: true
 ---
