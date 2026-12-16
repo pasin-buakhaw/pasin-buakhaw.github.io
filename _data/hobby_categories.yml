@@ -1,0 +1,13 @@
+# Hobby blog categories: slug -> sticker badge. Order = filter bar order.
+- slug: hiking-travel
+  label: Hiking & Travel
+  emoji: 🥾
+- slug: photography
+  label: Photography
+  emoji: 📷
+- slug: games-anime-books
+  label: Games, Anime & Books
+  emoji: 🎮
+- slug: conferences
+  label: Conference Trips
+  emoji: 🎤

@@ -1,0 +1,13 @@
+# Social icons on the About page (jekyll-socials). Email is obfuscated (protect_email: true in _config.yml).
+email: pasinbuakhaw@gmail.com
+# TODO(Pasin): Chula student email. jekyll-socials shows one `email`; the second address is shown in the
+# profile block on the About page (_pages/about.md -> chula_email).
+github_username: pasin-buakhaw
+linkedin_username: pasin-buakhaw
+# TODO(Pasin): ACL Anthology author page — check the exact URL, then uncomment.
+# acl_anthology:
+#   logo: https://aclanthology.org/images/acl-logo.svg
+#   title: ACL Anthology
+#   url: https://aclanthology.org/people/pasin-buakhaw/
+# TODO(Pasin): Google Scholar user id (the `user=` part of your profile URL), if you have one.
+# scholar_userid:

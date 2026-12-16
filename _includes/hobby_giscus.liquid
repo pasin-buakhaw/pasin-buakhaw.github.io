@@ -1,0 +1,36 @@
+{%- comment -%}
+  giscus = like button (reactions bar) + comments, stored in GitHub Discussions of the site repo.
+  Only included by _layouts/post.liquid, so it appears on Hobby posts only.
+  Theme follows the site toggle: al_folio_core's theme.js posts setConfig to iframe.giscus-frame.
+{%- endcomment -%}
+{% if site.giscus.repo and site.giscus.repo_id and site.giscus.category_id %}
+  <div id="giscus_thread"></div>
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || document.documentElement.getAttribute("data-theme") || "system";
+      if (t === "system") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var s = document.createElement("script");
+      var a = {
+        src: "https://giscus.app/client.js",
+        "data-repo": {{ site.giscus.repo | jsonify }},
+        "data-repo-id": {{ site.giscus.repo_id | jsonify }},
+        "data-category": {{ site.giscus.category | jsonify }},
+        "data-category-id": {{ site.giscus.category_id | jsonify }},
+        "data-mapping": {{ site.giscus.mapping | jsonify }},
+        "data-strict": "{{ site.giscus.strict }}",
+        "data-reactions-enabled": "{{ site.giscus.reactions_enabled }}",
+        "data-emit-metadata": "{{ site.giscus.emit_metadata }}",
+        "data-input-position": {{ site.giscus.input_position | jsonify }},
+        "data-theme": t === "dark" ? {{ site.giscus.dark_theme | jsonify }} : {{ site.giscus.light_theme | jsonify }},
+        "data-lang": {{ site.giscus.lang | jsonify }},
+        "data-loading": "lazy",
+        crossorigin: "anonymous",
+        async: "",
+      };
+      Object.keys(a).forEach(function (k) { s.setAttribute(k, a[k]); });
+      document.getElementById("giscus_thread").appendChild(s);
+    })();
+  </script>
+{% else %}
+  <p class="todo">TODO(Pasin): finish the giscus setup (see README, "Like button"). The like button appears here once <code>giscus.category_id</code> is set in <code>_config.yml</code>.</p>
+{% endif %}

@@ -1,0 +1,9 @@
+{%- assign items = site.news | sort: 'date' | reverse -%}
+<ul class="news-list">
+  {%- for item in items limit: include.limit -%}
+    <li>
+      <span class="news-date">{% if item.date_label %}{{ item.date_label }}{% else %}{{ item.date | date: '%b %Y' }}{% endif %}</span>
+      <span class="news-text">{{ item.content | remove: '<p>' | remove: '</p>' | strip }}</span>
+    </li>
+  {%- endfor -%}
+</ul>

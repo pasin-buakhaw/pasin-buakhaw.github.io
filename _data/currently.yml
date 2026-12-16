@@ -1,0 +1,13 @@
+# "Currently" box on the About page. Edit the text; the layout reads it as-is.
+- icon: 🔬
+  label: Researching
+  text: TODO(Pasin) (one line, e.g. "symbolic reasoning for cultural norms")
+- icon: 📖
+  label: Reading
+  text: TODO(Pasin)
+- icon: 🎮
+  label: Playing
+  text: TODO(Pasin)
+- icon: 🥾
+  label: Last trail
+  text: TODO(Pasin)

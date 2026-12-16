@@ -1,0 +1,27 @@
+{%- comment -%}
+  Photo gallery with lightbox (al_img_tools / lightbox2).
+  Usage: {% include gallery.liquid images="2026-12-hike/01.webp, 2026-12-hike/02.webp" caption="Day 1 on the trail" %}
+  Paths are relative to assets/img/blog/. A file `<name>-thumb.webp` next to each image is used as the
+  thumbnail when it exists (scripts/prepare_images.py makes these).
+  The post needs `images: lightbox2: true` in its front matter (the post template has it).
+{%- endcomment -%}
+{%- assign gallery_id = include.caption | default: page.title | slugify | prepend: 'g-' -%}
+{%- assign alt_text = include.caption | default: page.title -%}
+{%- assign imgs = include.images | split: ',' -%}
+<figure class="gallery">
+  <div class="gallery-grid">
+    {%- for raw in imgs -%}
+      {%- assign img = raw | strip -%}
+      {%- assign full = img | prepend: '/assets/img/blog/' -%}
+      {%- assign ext = img | split: '.' | last -%}
+      {%- assign dot_ext = ext | prepend: '.' -%}
+      {%- assign thumb_rel = img | replace: dot_ext, '-thumb.webp' | prepend: 'assets/img/blog/' -%}
+      {%- capture thumb_exists %}{% file_exists {{ thumb_rel }} %}{% endcapture -%}
+      {%- if thumb_exists == 'true' %}{% assign thumb = thumb_rel | prepend: '/' %}{% else %}{% assign thumb = full %}{% endif -%}
+      <a href="{{ full | relative_url }}" data-lightbox="{{ gallery_id }}" data-title="{{ alt_text | escape }}">
+        <img src="{{ thumb | relative_url }}" alt="{{ alt_text | escape }} ({{ forloop.index }}/{{ imgs.size }})" loading="lazy">
+      </a>
+    {%- endfor -%}
+  </div>
+  {%- if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif -%}
+</figure>

@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- comment -%} Hobby blog post layout (local override of al_folio_core's post layout). {%- endcomment -%}
+{% assign cat = page.categories | first %}
+<div class="post hobby-post">
+  {% if page.cover %}
+    <img class="post-cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}">
+  {% endif %}
+  <header class="post-header">
+    {% include hobby_badge.liquid slug=cat %}
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">
+      {{ page.date | date: '%B %d, %Y' }}
+      {% if page.location and page.location != '' %}&middot; <i class="fa-solid fa-location-dot"></i> {{ page.location }}{% endif %}
+      {% if page.trip_dates and page.trip_dates != '' %}&middot; <i class="fa-solid fa-calendar"></i> {{ page.trip_dates }}{% endif %}
+      {% if page.related_paper and page.related_paper != '' %}
+        &middot; <a class="paper-chip" href="{{ '/publications/' | relative_url }}#{{ page.related_paper }}"><i class="fa-solid fa-file-lines"></i> Paper</a>
+      {% endif %}
+    </p>
+  </header>
+
+  <article class="post-content">
+    <div id="markdown-content">{{ content }}</div>
+  </article>
+
+  <section class="likes">
+    <h2>Enjoyed this? Leave a 👍 with your GitHub account</h2>
+    {% include hobby_giscus.liquid %}
+  </section>
+</div>

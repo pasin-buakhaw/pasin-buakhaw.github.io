@@ -1,0 +1,51 @@
+---
+layout: default
+---
+<div class="post home">
+  <section class="profile-block">
+    <div class="profile-photo">
+      {% if page.profile_image %}
+        {% assign profile_path = page.profile_image | prepend: 'assets/img/' %}
+        {% include figure.liquid loading="eager" path=profile_path class="img-fluid rounded" sizes="200px" alt="Photo of Pasin Buakhaw" cache_bust=true %}
+      {% else %}
+        <div class="photo-placeholder" role="img" aria-label="Profile photo placeholder">PB<br><small>TODO(Pasin): profile photo</small></div>
+      {% endif %}
+    </div>
+    <div class="profile-text">
+      <h1 class="post-title">{{ site.first_name }} {{ site.last_name }}</h1>
+      <p class="desc">{{ page.subtitle }}</p>
+      <div class="contact-icons">{% social_links %}</div>
+      <p class="emails">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        {% al_email_protect_link site.data.socials.email %}
+        {% if page.chula_email %}
+          &middot; {% al_email_protect_link page.chula_email %}
+        {% else %}
+          &middot; <span class="todo">TODO(Pasin): Chula email</span>
+        {% endif %}
+      </p>
+    </div>
+  </section>
+
+  <article class="bio">{{ content }}</article>
+
+  <ul class="interest-tags" aria-label="Research interests">
+    {% for t in page.interests %}<li>{{ t }}</li>{% endfor %}
+  </ul>
+
+  <aside class="currently-box" aria-labelledby="currently-h">
+    <h2 id="currently-h">Currently</h2>
+    <ul>
+      {% for c in site.data.currently %}
+        <li><span aria-hidden="true">{{ c.icon }}</span> <strong>{{ c.label }}:</strong> {{ c.text }}</li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <h2><a href="{{ '/news/' | relative_url }}">News</a></h2>
+  {% include news_list.liquid limit=page.news_limit %}
+  <p class="more-link"><a href="{{ '/news/' | relative_url }}">All news &rarr;</a></p>
+
+  <h2><a href="{{ '/publications/' | relative_url }}">Selected publications</a></h2>
+  {% include selected_papers.liquid %}
+</div>
