@@ -107,7 +107,7 @@ collections:
           - { name: title, widget: hidden, default: About }
           - { name: permalink, widget: hidden, default: / }
           - { name: subtitle, label: Line under name }
-          - { name: profile_image, label: "Profile photo (file name in assets/img, e.g. prof_pic.webp)", required: false }
+          - { name: profile_image, label: Profile photo (square works best), widget: image, required: false }
           - { name: chula_email, label: Chula email (shown obfuscated), required: false }
           - { name: interests, label: Research interests, widget: list }
           - { name: news_limit, label: News items on About page, widget: number, value_type: int, default: 5 }

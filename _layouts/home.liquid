@@ -5,7 +5,12 @@ layout: default
   <section class="profile-block">
     <div class="profile-photo">
       {% if page.profile_image %}
-        {% assign profile_path = page.profile_image | prepend: 'assets/img/' %}
+        {%- comment -%} accepts "profile.png" (in assets/img/) or a full path like "/assets/img/profile.png" from /admin {%- endcomment -%}
+        {% if page.profile_image contains '/' %}
+          {% assign profile_path = page.profile_image | remove_first: '/' %}
+        {% else %}
+          {% assign profile_path = page.profile_image | prepend: 'assets/img/' %}
+        {% endif %}
         {% include figure.liquid loading="eager" path=profile_path class="img-fluid rounded" sizes="200px" alt="Photo of Pasin Buakhaw" cache_bust=true %}
       {% else %}
         <div class="photo-placeholder" role="img" aria-label="Profile photo placeholder">PB<br><small>TODO(Pasin): profile photo</small></div>

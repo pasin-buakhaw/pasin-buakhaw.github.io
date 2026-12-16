@@ -3,7 +3,7 @@ layout: home
 title: About
 permalink: /
 subtitle: CEDT student, Chulalongkorn University
-profile_image: /img/profile.png
+profile_image: /assets/img/profile.png
 chula_email: 6833184221@student.chula.ac.th
 interests:
   - Symbolic reasoning
