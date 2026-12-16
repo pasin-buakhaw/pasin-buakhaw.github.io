@@ -1,0 +1,147 @@
+# Sveltia CMS: owner editor at /admin. Every save is a git commit to main, which redeploys the site.
+# Only GitHub accounts with write access to the repo can save. Sign in with a fine-grained token
+# (this repo only, permission "Contents: Read and write").
+backend:
+  name: github
+  repo: pasin-buakhaw/pasin-buakhaw.github.io
+  branch: main
+  auth_methods: [token]
+
+site_url: https://pasin-buakhaw.github.io
+media_folder: /assets/img
+public_folder: /assets/img
+
+# Uploaded photos: converted to WebP, max 1600 px, EXIF/GPS metadata stripped (done in the browser).
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1600
+        height: 1600
+
+collections:
+  - name: posts
+    label: Hobby posts
+    folder: _posts
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    media_folder: /assets/img/blog
+    public_folder: /assets/img/blog
+    sortable_fields: [date, title]
+    fields:
+      - { name: layout, widget: hidden, default: post }
+      - { name: title, label: Title }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: description, label: One-line summary (shown on the card) }
+      - name: categories
+        label: Category
+        widget: select
+        options:
+          - { label: "🥾 Hiking & Travel", value: hiking-travel }
+          - { label: "📷 Photography", value: photography }
+          - { label: "🎮 Games, Anime & Books", value: games-anime-books }
+          - { label: "🎤 Conference Trips", value: conferences }
+      - { name: cover, label: Cover photo, widget: image }
+      - { name: location, label: Location, required: false }
+      - { name: trip_dates, label: Trip dates, required: false }
+      - { name: related_paper, label: "Related paper (bib key, e.g. kerdthaisong2026kaitom)", required: false }
+      - { name: tags, label: Tags, widget: list, required: false, default: [] }
+      - name: gallery
+        label: Photo gallery (click opens a lightbox)
+        widget: list
+        required: false
+        field: { name: image, label: Photo, widget: image }
+      - { name: gallery_caption, label: Gallery caption, required: false }
+      - { name: images, widget: hidden, default: { lightbox2: true } }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: projects
+    label: Projects
+    folder: _projects
+    create: true
+    delete: true
+    media_folder: /assets/img/projects
+    public_folder: /assets/img/projects
+    sortable_fields: [importance, title]
+    fields:
+      - { name: layout, widget: hidden, default: page }
+      - { name: title, label: Title }
+      - { name: when, label: "When (e.g. Jan 2025)", required: false }
+      - { name: description, label: One-line summary }
+      - { name: img, label: Image, widget: image, required: false }
+      - { name: importance, label: "Order (1 = first)", widget: number, value_type: int, default: 9 }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - name: links
+        label: Links
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Label }
+          - { name: url, label: URL }
+      - { name: body, label: Detail page text, widget: markdown }
+
+  - name: news
+    label: News
+    folder: _news
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    summary: "{{date}} · {{body}}"
+    sortable_fields: [date]
+    fields:
+      - { name: date, label: "Date (used for sorting; shown as month + year)", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: date_label, label: "Date text override (leave empty to show the month)", required: false }
+      - { name: body, label: Text, widget: markdown }
+
+  - name: site
+    label: Pages & settings
+    files:
+      - name: about
+        label: About page
+        file: _pages/about.md
+        fields:
+          - { name: layout, widget: hidden, default: home }
+          - { name: title, widget: hidden, default: About }
+          - { name: permalink, widget: hidden, default: / }
+          - { name: subtitle, label: Line under name }
+          - { name: profile_image, label: "Profile photo (file name in assets/img, e.g. prof_pic.webp)", required: false }
+          - { name: chula_email, label: Chula email (shown obfuscated), required: false }
+          - { name: interests, label: Research interests, widget: list }
+          - { name: news_limit, label: News items on About page, widget: number, value_type: int, default: 5 }
+          - { name: body, label: Bio, widget: markdown }
+      - name: currently
+        label: "\"Currently\" box"
+        file: _data/currently.yml
+        fields:
+          - name: items
+            label: Lines
+            widget: list
+            fields:
+              - { name: icon, label: Emoji }
+              - { name: label, label: Label }
+              - { name: text, label: Text }
+      - name: socials
+        label: Social links
+        file: _data/socials.yml
+        fields:
+          - { name: email, label: Email }
+          - { name: github_username, label: GitHub username, required: false }
+          - { name: linkedin_username, label: LinkedIn username, required: false }
+          - { name: scholar_userid, label: Google Scholar user id, required: false }
+          - name: acl_anthology
+            label: ACL Anthology
+            widget: object
+            required: false
+            fields:
+              - { name: logo, label: Logo URL, default: "https://aclanthology.org/images/acl-logo.svg" }
+              - { name: title, label: Title, default: ACL Anthology }
+              - { name: url, label: Author page URL }
+      - name: papers
+        label: Publications (BibTeX)
+        file: _bibliography/papers.bib
+        format: frontmatter
+        fields:
+          - { name: body, label: "BibTeX (* = equal contribution, + = corresponding; selected={true} shows on About)", widget: code, default_language: bibtex, output_code_only: true, allow_language_selection: false }
