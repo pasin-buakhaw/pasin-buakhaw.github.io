@@ -2,9 +2,9 @@
 layout: home
 title: About
 permalink: /
-subtitle: CEDT student · Chulalongkorn University · Bangkok, Thailand
-profile_image: # TODO(Pasin): profile photo, square crop ~800 px, e.g. prof_pic.jpg in assets/img/
-chula_email: # TODO(Pasin): Chula student email address
+subtitle: CEDT student, Chulalongkorn University
+profile_image: /img/profile.png
+chula_email: 6833184221@student.chula.ac.th
 interests:
   - Symbolic reasoning
   - Knowledge representation & ontologies
